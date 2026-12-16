@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TripSync · 함께 떠나는 여행의 일정과 경비</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ============ 로그인 ============ -->
+  <section id="login" class="hidden">
+    <div class="hero">
+      <div class="logo">tripsync<i>.</i></div>
+      <div>
+        <div class="tag">COLLABORATIVE TRAVEL &amp; FINANCIAL MANAGEMENT</div>
+        <h1>TRIPSYNC</h1>
+        <p>여행 일정, 결제 내역, 정산까지 한곳에서.<br />누가 얼마를 냈는지, 누가 누구에게 얼마를 보내야 하는지 자동으로 계산합니다.</p>
+      </div>
+      <div class="faint" style="font-size:13px">데이터베이스와서버프로그래밍 · 2344003 김나연</div>
+    </div>
+    <div class="form">
+      <h2 id="auth-title">로그인</h2>
+      <div class="muted" id="auth-sub">아이디로 로그인해 여행을 관리하세요.</div>
+      <form id="auth-form">
+        <label class="f">아이디</label><input class="input" id="auth-user" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="예) nayeon" required />
+        <div id="name-wrap" class="hidden"><label class="f">이름</label><input class="input" id="auth-name" />
+          <label class="f">이메일 <span class="faint">(선택 · 동행자로 먼저 등록됐다면 같은 이메일)</span></label><input class="input" id="auth-email" type="email" /></div>
+        <label class="f">비밀번호</label><input class="input" id="auth-pw" type="password" autocomplete="current-password" required />
+        <div class="err" id="auth-err"></div>
+        <button class="btn primary" style="width:100%;margin-top:6px" id="auth-btn">로그인</button>
+      </form>
+      <div style="margin-top:14px;font-size:14px" class="muted">
+        <span id="auth-switch-text">계정이 없나요?</span> <a href="#" id="auth-switch" style="color:var(--accent-ink);font-weight:700">회원가입</a>
+      </div>
+      <div class="demo-box">
+        <b>데모 계정</b> · 아이디를 누르면 자동 입력 (비밀번호 <b>tripsync123</b>)<br />
+        <a data-demo="nayeon">nayeon</a> 김나연 · <a data-demo="minji">minji</a> 이민지 ·
+        <a data-demo="seojun">seojun</a> 박서준 · <a data-demo="haeun">haeun</a> 최하은
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 앱 ============ -->
+  <section id="app" class="hidden">
+    <aside>
+      <div class="logo">tripsync<i>.</i></div>
+      <div class="trip-switch" id="trip-switch"><small>현재 여행</small><b id="cur-trip">여행 선택</b></div>
+      <nav id="nav"></nav>
+      <div class="me"><div class="avatar" id="me-av"></div><div style="flex:1"><b id="me-name"></b><span id="me-mail" class="faint"></span></div>
+        <button class="icon-btn" id="logout" title="로그아웃">⎋</button></div>
+    </aside>
+    <main id="view"></main>
+  </section>
+
+  <div id="modal-root"></div>
+  <div id="tip" class="hidden"></div>
+  <div id="toast" class="hidden"></div>
+  <script src="icons.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
